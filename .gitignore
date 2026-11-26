@@ -1,0 +1,22 @@
+# dependencies and build output
+node_modules
+.next
+out
+.vercel
+
+# secrets: never commit these (.env.example IS committed: it has no real values)
+.env
+.env.local
+.env.*.local
+
+# uploaded photos when STORAGE_DRIVER=disk
+/storage
+
+# logs and OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# local MongoDB data created by the one-click launcher
+.mongo-data/

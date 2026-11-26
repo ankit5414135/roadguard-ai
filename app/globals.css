@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+/* "dark:" means "when an ancestor has the .dark class".
+   The ThemeProvider adds/removes that class on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Design tokens (colors as CSS variables) ---------- */
+:root {
+  --background: #f4f6f9;
+  --surface: #ffffff;
+  --surface-muted: #eef2f6;
+  --border: #e2e8f0;
+  --foreground: #0f172a;
+  --muted: #586377;
+
+  --brand: #0f766e;
+  --brand-strong: #115e59;
+  --brand-soft: #ccfbf1;
+
+  --sidebar: #0b1220;
+}
+
+.dark {
+  --background: #070b14;
+  --surface: #0f1626;
+  --surface-muted: #162036;
+  --border: #223049;
+  --foreground: #e6edf7;
+  --muted: #8a9bb5;
+
+  --brand: #2dd4bf;
+  --brand-strong: #5eead4;
+  --brand-soft: #0f3a38;
+
+  --sidebar: #060a12;
+}
+
+/* Expose the variables as Tailwind colors:
+   bg-background, bg-surface, text-muted, border-border, bg-brand ... */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-sidebar: var(--sidebar);
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Visible keyboard focus everywhere (accessibility) */
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* Subtle blueprint-style grid used behind the landing hero */
+.bg-grid {
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, black 25%, transparent 75%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Road map markers (Stage 7) ---------- */
+.rg-marker-wrap { background: transparent; border: 0; }
+.rg-marker {
+  display: block; width: 22px; height: 22px; border-radius: 9999px;
+  border: 3px solid #fff; box-shadow: 0 1px 4px rgb(0 0 0 / 0.45);
+}
+.rg-marker.is-selected { transform: scale(1.35); box-shadow: 0 0 0 4px rgb(13 148 136 / 0.55), 0 1px 4px rgb(0 0 0 / 0.45); }
+.rg-marker.is-repaired { opacity: 0.6; }
+.rg-marker.is-rejected { opacity: 0.55; background: #9ca3af !important; }
+.rg-marker.is-detected { border-style: dashed; border-color: #0f172a; }
+.leaflet-container { font-family: inherit; z-index: 0; }
